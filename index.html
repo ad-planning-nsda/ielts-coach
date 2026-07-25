@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>IELTS Speaking Coach</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">OSR Speaking Practice</p>
+        <h1>IELTS Speaking Coach</h1>
+        <p class="subtitle">Voice-based mock tests, interactive practice, feedback, retry, and progress tracking.</p>
+      </div>
+      <button id="themeBtn" class="ghost" type="button" aria-label="Toggle theme">◐</button>
+    </header>
+
+    <section id="homeView" class="view active">
+      <div class="metrics">
+        <article class="metric">
+          <span>Sessions</span><strong id="sessionCount">0</strong>
+        </article>
+        <article class="metric">
+          <span>Best estimate</span><strong id="bestBand">—</strong>
+        </article>
+        <article class="metric">
+          <span>Last practice</span><strong id="lastPractice">—</strong>
+        </article>
+      </div>
+
+      <div class="grid two">
+        <article class="panel">
+          <h2>Choose practice mode</h2>
+          <div class="mode-grid">
+            <button class="mode-card" data-mode="mock" type="button">
+              <span class="icon">🎓</span>
+              <strong>Full Mock Test</strong>
+              <small>Part 1 → Part 2 → Part 3 with strict examiner flow.</small>
+            </button>
+            <button class="mode-card" data-mode="interactive" type="button">
+              <span class="icon">💬</span>
+              <strong>Interactive Practice</strong>
+              <small>Adaptive follow-up questions based on your answer keywords.</small>
+            </button>
+            <button class="mode-card" data-mode="targeted" type="button">
+              <span class="icon">🎯</span>
+              <strong>Targeted Practice</strong>
+              <small>Choose only Part 1, Part 2, or Part 3.</small>
+            </button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>Your focus</h2>
+          <label>Practice topic
+            <select id="topicSelect">
+              <option value="mixed">Mixed topics</option>
+              <option value="work">Work & Study</option>
+              <option value="hometown">Hometown</option>
+              <option value="technology">Technology</option>
+              <option value="education">Education</option>
+              <option value="environment">Environment</option>
+              <option value="society">Society</option>
+            </select>
+          </label>
+
+          <label>Targeted part
+            <select id="partSelect">
+              <option value="1">Part 1</option>
+              <option value="2">Part 2</option>
+              <option value="3">Part 3</option>
+            </select>
+          </label>
+
+          <label class="switch-row">
+            <input id="strictMode" type="checkbox" checked />
+            <span>Strict examiner mode</span>
+          </label>
+
+          <p class="note">Works best in Chrome or Edge. Allow microphone access when prompted.</p>
+        </article>
+      </div>
+
+      <article class="panel history-panel">
+        <div class="section-head">
+          <h2>Recent sessions</h2>
+          <button id="clearHistory" class="ghost danger" type="button">Clear history</button>
+        </div>
+        <div id="historyList" class="history-list empty">No sessions yet.</div>
+      </article>
+    </section>
+
+    <section id="sessionView" class="view">
+      <div class="session-head">
+        <div>
+          <span id="partBadge" class="badge">Part 1</span>
+          <h2 id="sessionTitle">Speaking Practice</h2>
+        </div>
+        <button id="exitBtn" class="ghost" type="button">Exit</button>
+      </div>
+
+      <div class="session-layout">
+        <article class="examiner panel">
+          <div class="examiner-avatar" aria-hidden="true">AI</div>
+          <p class="eyebrow">Examiner</p>
+          <div id="questionText" class="question">Press Start to begin.</div>
+          <div id="cueCard" class="cue-card hidden"></div>
+
+          <div class="timer-row">
+            <div>
+              <span class="timer-label">Timer</span>
+              <strong id="timer">00:00</strong>
+            </div>
+            <div id="statusPill" class="status idle">Ready</div>
+          </div>
+
+          <div class="controls">
+            <button id="startBtn" class="primary" type="button">Start</button>
+            <button id="speakBtn" class="secondary" type="button" disabled>🎙 Start Answer</button>
+            <button id="finishBtn" class="secondary" type="button" disabled>Finish Answer</button>
+            <button id="replayBtn" class="ghost" type="button" disabled>🔊 Replay</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-head">
+            <h3>Your transcript</h3>
+            <label class="switch-row compact">
+              <input id="hideTranscript" type="checkbox" />
+              <span>Hide while speaking</span>
+            </label>
+          </div>
+          <div id="transcript" class="transcript muted">Your speech will appear here.</div>
+
+          <label class="notes-label">Part 2 notes
+            <textarea id="notesBox" rows="5" placeholder="Use this during the 1-minute preparation time." disabled></textarea>
+          </label>
+        </article>
+      </div>
+    </section>
+
+    <section id="resultView" class="view">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Practice feedback</p>
+          <h2>Session Results</h2>
+        </div>
+        <button id="homeBtn" class="ghost" type="button">Dashboard</button>
+      </div>
+
+      <div class="metrics result-metrics">
+        <article class="metric"><span>Estimated band</span><strong id="overallBand">—</strong></article>
+        <article class="metric"><span>Words / minute</span><strong id="wpm">—</strong></article>
+        <article class="metric"><span>Filler count</span><strong id="fillers">—</strong></article>
+        <article class="metric"><span>Grammar flags</span><strong id="grammarFlags">—</strong></article>
+      </div>
+
+      <div class="grid two">
+        <article class="panel">
+          <h3>Criterion estimates</h3>
+          <div id="criterionScores" class="score-list"></div>
+        </article>
+        <article class="panel">
+          <h3>Main observations</h3>
+          <div id="observations" class="feedback-list"></div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <h3>Answer review</h3>
+        <div id="answerReview" class="review-list"></div>
+      </article>
+
+      <div class="result-actions">
+        <button id="retryBtn" class="primary" type="button">↻ Retry Last Question</button>
+        <button id="newSessionBtn" class="secondary" type="button">New Session</button>
+      </div>
+
+      <p class="disclaimer">This is automated practice feedback, not an official IELTS score.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
