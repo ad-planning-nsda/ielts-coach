@@ -15,7 +15,11 @@
         <h1>IELTS Speaking Coach</h1>
         <p class="subtitle">Voice-based mock tests, interactive practice, feedback, retry, and progress tracking.</p>
       </div>
-      <button id="themeBtn" class="ghost" type="button" aria-label="Toggle theme">◐</button>
+      <nav class="topnav no-print">
+        <button id="navHome" class="navlink active" type="button">Practice</button>
+        <button id="navResources" class="navlink" type="button">Resources</button>
+      </nav>
+      <button id="themeBtn" class="ghost no-print" type="button" aria-label="Toggle theme">◐</button>
     </header>
 
     <section id="homeView" class="view active">
@@ -64,6 +68,14 @@
               <option value="education">Education</option>
               <option value="environment">Environment</option>
               <option value="society">Society</option>
+              <option value="family">Family</option>
+              <option value="food">Food</option>
+              <option value="travel">Travel</option>
+              <option value="health">Health</option>
+              <option value="sports">Sports</option>
+              <option value="media">Media & News</option>
+              <option value="shopping">Shopping</option>
+              <option value="nature">Nature</option>
             </select>
           </label>
 
@@ -97,10 +109,12 @@
       <div class="session-head">
         <div>
           <span id="partBadge" class="badge">Part 1</span>
+          <span id="progressBadge" class="badge muted-badge">Question 1 of 1</span>
           <h2 id="sessionTitle">Speaking Practice</h2>
         </div>
         <button id="exitBtn" class="ghost" type="button">Exit</button>
       </div>
+      <div class="progress-track"><span id="progressFill" class="progress-fill"></span></div>
 
       <div class="session-layout">
         <article class="examiner panel">
@@ -117,7 +131,7 @@
             <div id="statusPill" class="status idle">Ready</div>
           </div>
 
-          <div class="controls">
+          <div class="controls no-print">
             <button id="startBtn" class="primary" type="button">Start</button>
             <button id="speakBtn" class="secondary" type="button" disabled>🎙 Start Answer</button>
             <button id="finishBtn" class="secondary" type="button" disabled>Finish Answer</button>
@@ -148,7 +162,12 @@
           <p class="eyebrow">Practice feedback</p>
           <h2>Session Results</h2>
         </div>
-        <button id="homeBtn" class="ghost" type="button">Dashboard</button>
+        <button id="homeBtn" class="ghost no-print" type="button">Dashboard</button>
+      </div>
+
+      <div class="print-header">
+        <h1>IELTS Speaking Practice Report</h1>
+        <p id="printMeta"></p>
       </div>
 
       <div class="metrics result-metrics">
@@ -174,12 +193,85 @@
         <div id="answerReview" class="review-list"></div>
       </article>
 
-      <div class="result-actions">
+      <div class="result-actions no-print">
         <button id="retryBtn" class="primary" type="button">↻ Retry Last Question</button>
+        <button id="printBtn" class="secondary" type="button">🖨 Print / Save PDF</button>
         <button id="newSessionBtn" class="secondary" type="button">New Session</button>
       </div>
 
       <p class="disclaimer">This is automated practice feedback, not an official IELTS score.</p>
+    </section>
+    <section id="resourcesView" class="view">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Study material</p>
+          <h2>Speaking Resources</h2>
+        </div>
+      </div>
+
+      <div class="tabs" id="resourceTabs">
+        <button class="tab active" data-tab="format" type="button">Test format</button>
+        <button class="tab" data-tab="strategy" type="button">Strategy by part</button>
+        <button class="tab" data-tab="language" type="button">Useful language</button>
+        <button class="tab" data-tab="vocab" type="button">Topic vocabulary</button>
+        <button class="tab" data-tab="bands" type="button">Band guide</button>
+        <button class="tab" data-tab="links" type="button">External links</button>
+      </div>
+
+      <article class="panel res-panel" data-panel="format">
+        <h3>How the real IELTS Speaking test works</h3>
+        <p>The Speaking test is a face-to-face (or video-call) conversation with an examiner and lasts <strong>11–14 minutes</strong> in total. It has three parts:</p>
+        <div class="res-grid">
+          <div class="res-card"><strong>Part 1 · Introduction &amp; interview</strong><p>4–5 minutes. The examiner asks general questions about you, your home, work, studies, and familiar topics.</p></div>
+          <div class="res-card"><strong>Part 2 · Long turn</strong><p>1 minute to prepare using a task card, then you speak for <strong>1–2 minutes</strong> on the topic without interruption, followed by 1–2 short round-off questions.</p></div>
+          <div class="res-card"><strong>Part 3 · Discussion</strong><p>4–5 minutes of two-way discussion exploring more abstract issues connected to the Part 2 topic.</p></div>
+        </div>
+        <p class="note">This app follows the same structure and timings so your practice feels close to the real thing. Use "Full Mock Test" to rehearse the whole 11–14 minute flow.</p>
+      </article>
+
+      <article class="panel res-panel hidden" data-panel="strategy">
+        <h3>Part 1 — Interview</h3>
+        <ul>
+          <li>Give a full sentence, not one word — add one extra detail or reason.</li>
+          <li>Keep answers short: 2–4 sentences is enough; don't try to impress with length here.</li>
+          <li>Use natural everyday vocabulary rather than memorised "big" words.</li>
+        </ul>
+        <h3>Part 2 — Long turn</h3>
+        <ul>
+          <li>Use the whole preparation minute — jot down 4–6 keywords next to each bullet point, not full sentences.</li>
+          <li>Structure your talk around the bullet points in order; that alone fills close to two minutes.</li>
+          <li>Add a personal feeling or opinion near the end so the talk doesn't sound like a list.</li>
+          <li>Keep talking until the examiner stops you — running out of things to say costs more than small mistakes.</li>
+        </ul>
+        <h3>Part 3 — Discussion</h3>
+        <ul>
+          <li>Answer like a mini-discussion: give an opinion, a reason, and an example or counterpoint.</li>
+          <li>It's fine to compare perspectives ("Some people think X, but I'd argue…") — this shows range.</li>
+          <li>If you don't understand a question, ask the examiner to repeat or rephrase it — this is allowed and costs nothing.</li>
+        </ul>
+      </article>
+
+      <article class="panel res-panel hidden" data-panel="language">
+        <h3>Functional language to sound more fluent</h3>
+        <div id="languageGroups" class="res-grid"></div>
+      </article>
+
+      <article class="panel res-panel hidden" data-panel="vocab">
+        <h3>Topic-boosting vocabulary</h3>
+        <p class="note">Pick a topic below to see phrases you can bring into your answers.</p>
+        <div class="res-grid" id="vocabGrid"></div>
+      </article>
+
+      <article class="panel res-panel hidden" data-panel="bands">
+        <h3>Understanding the band scale (general guide)</h3>
+        <p class="note">This is a simplified, informal overview to help you interpret practice feedback — not the official scoring rubric. Always check <a href="https://www.ielts.org/" target="_blank" rel="noopener">ielts.org</a> for authoritative details.</p>
+        <div id="bandGuide" class="score-list"></div>
+      </article>
+
+      <article class="panel res-panel hidden" data-panel="links">
+        <h3>Trusted external resources</h3>
+        <div class="res-grid" id="linksGrid"></div>
+      </article>
     </section>
   </main>
 
